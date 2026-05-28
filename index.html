@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BeatSync Studio</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="icon-image" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+        <circle cx="8.5" cy="10" r="1.7"></circle>
+        <path d="m4.5 17 4.3-4.4 3.3 3.2 2.5-2.7 4.9 4.9"></path>
+      </symbol>
+      <symbol id="icon-video" viewBox="0 0 24 24">
+        <rect x="3" y="6" width="13" height="12" rx="2"></rect>
+        <path d="m16 10 5-3v10l-5-3z"></path>
+      </symbol>
+      <symbol id="icon-audio" viewBox="0 0 24 24">
+        <path d="M9 18V5l10-2v13"></path>
+        <circle cx="7" cy="18" r="3"></circle>
+        <circle cx="17" cy="16" r="3"></circle>
+      </symbol>
+      <symbol id="icon-play" viewBox="0 0 24 24">
+        <path d="M8 5v14l11-7z"></path>
+      </symbol>
+      <symbol id="icon-pause" viewBox="0 0 24 24">
+        <path d="M7 5h3v14H7zM14 5h3v14h-3z"></path>
+      </symbol>
+      <symbol id="icon-sync" viewBox="0 0 24 24">
+        <path d="M20 12a8 8 0 0 1-13.6 5.7"></path>
+        <path d="M4 12A8 8 0 0 1 17.6 6.3"></path>
+        <path d="M18 3v4h-4"></path>
+        <path d="M6 21v-4h4"></path>
+      </symbol>
+      <symbol id="icon-magic" viewBox="0 0 24 24">
+        <path d="m4 20 11-11"></path>
+        <path d="m13 5 6 6"></path>
+        <path d="M15 3v4"></path>
+        <path d="M21 9h-4"></path>
+        <path d="M5 4v3"></path>
+        <path d="M6.5 5.5H3.5"></path>
+      </symbol>
+      <symbol id="icon-crop" viewBox="0 0 24 24">
+        <path d="M6 2v14a2 2 0 0 0 2 2h14"></path>
+        <path d="M2 6h14a2 2 0 0 1 2 2v14"></path>
+      </symbol>
+      <symbol id="icon-sliders" viewBox="0 0 24 24">
+        <path d="M4 6h8"></path>
+        <path d="M16 6h4"></path>
+        <circle cx="14" cy="6" r="2"></circle>
+        <path d="M4 12h3"></path>
+        <path d="M11 12h9"></path>
+        <circle cx="9" cy="12" r="2"></circle>
+        <path d="M4 18h10"></path>
+        <path d="M18 18h2"></path>
+        <circle cx="16" cy="18" r="2"></circle>
+      </symbol>
+      <symbol id="icon-shield" viewBox="0 0 24 24">
+        <path d="M12 3 20 6v6c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6z"></path>
+        <path d="m8.5 12 2.3 2.3 4.8-5"></path>
+      </symbol>
+      <symbol id="icon-download" viewBox="0 0 24 24">
+        <path d="M12 3v12"></path>
+        <path d="m7 10 5 5 5-5"></path>
+        <path d="M5 21h14"></path>
+      </symbol>
+      <symbol id="icon-trash" viewBox="0 0 24 24">
+        <path d="M4 7h16"></path>
+        <path d="M10 11v6"></path>
+        <path d="M14 11v6"></path>
+        <path d="M6 7l1 14h10l1-14"></path>
+        <path d="M9 7V4h6v3"></path>
+      </symbol>
+      <symbol id="icon-user" viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="4"></circle>
+        <path d="M4 21a8 8 0 0 1 16 0"></path>
+      </symbol>
+      <symbol id="icon-check" viewBox="0 0 24 24">
+        <path d="m5 12 4 4 10-10"></path>
+      </symbol>
+    </svg>
+
+    <div class="app-shell">
+      <aside class="library-panel" aria-label="Media library">
+        <header class="brand">
+          <div class="brand-mark">BS</div>
+          <div>
+            <h1>BeatSync Studio</h1>
+            <p>Automatic editor</p>
+          </div>
+        </header>
+
+        <div class="import-strip" aria-label="Import media">
+          <button id="addImageBtn" class="icon-action image-action" type="button" title="Add image" aria-label="Add image">
+            <svg><use href="#icon-image"></use></svg>
+          </button>
+          <button id="addVideoBtn" class="icon-action video-action" type="button" title="Add video" aria-label="Add video">
+            <svg><use href="#icon-video"></use></svg>
+          </button>
+          <button id="addAudioBtn" class="icon-action audio-action" type="button" title="Add audio" aria-label="Add audio">
+            <svg><use href="#icon-audio"></use></svg>
+          </button>
+          <button id="demoBtn" class="icon-action demo-action" type="button" title="Load demo" aria-label="Load demo">
+            <svg><use href="#icon-magic"></use></svg>
+          </button>
+        </div>
+
+        <input id="imageInput" class="hidden-input" type="file" accept="image/*" multiple>
+        <input id="videoInput" class="hidden-input" type="file" accept="video/*" multiple>
+        <input id="audioInput" class="hidden-input" type="file" accept="audio/*">
+        <input id="characterImageInput" class="hidden-input" type="file" accept="image/*">
+
+        <section class="panel-section">
+          <div class="section-heading">
+            <span>Media</span>
+            <span id="assetCount" class="soft-pill">0</span>
+          </div>
+          <div id="mediaList" class="media-list" aria-live="polite"></div>
+        </section>
+
+        <section class="panel-section rights-section">
+          <div class="section-heading">
+            <span>Rights guard</span>
+            <svg class="heading-icon"><use href="#icon-shield"></use></svg>
+          </div>
+          <div class="guard-status">
+            <strong id="rightsState">Clean slate</strong>
+            <span id="rightsDetail">Add licensed media.</span>
+          </div>
+          <div class="segmented compact" role="group" aria-label="Audio rights mode">
+            <button class="segment is-active" type="button" data-audio-mode="licensed">Licensed</button>
+            <button class="segment" type="button" data-audio-mode="mute">Mute</button>
+            <button class="segment" type="button" data-audio-mode="safe">Safe beat</button>
+          </div>
+          <label class="field-stack">
+            <span>License notes</span>
+            <textarea id="licenseNotes" rows="3" placeholder="Track owner, source, invoice, or usage terms"></textarea>
+          </label>
+        </section>
+      </aside>
+
+      <main class="studio-panel">
+        <header class="topbar">
+          <div class="project-stats">
+            <span id="durationStat">00:00</span>
+            <span id="bpmStat">-- BPM</span>
+            <span id="syncStat">Sync --</span>
+          </div>
+          <div class="top-actions">
+            <button id="autoSyncBtn" class="command-button primary" type="button">
+              <svg><use href="#icon-sync"></use></svg>
+              <span>Auto sync</span>
+            </button>
+            <button id="playBtn" class="command-button" type="button">
+              <svg id="playIcon"><use href="#icon-play"></use></svg>
+              <span>Preview</span>
+            </button>
+            <button id="renderBtn" class="command-button export-command" type="button">
+              <svg><use href="#icon-download"></use></svg>
+              <span>Render video</span>
+            </button>
+          </div>
+        </header>
+
+        <section class="preview-stage" aria-label="Video preview">
+          <div id="canvasShell" class="canvas-shell">
+            <canvas id="previewCanvas" width="1280" height="720"></canvas>
+            <div id="emptyOverlay" class="empty-overlay">
+              <div class="empty-grid">
+                <button class="quick-import" type="button" data-quick="image">
+                  <svg><use href="#icon-image"></use></svg>
+                  <span>Image</span>
+                </button>
+                <button class="quick-import" type="button" data-quick="video">
+                  <svg><use href="#icon-video"></use></svg>
+                  <span>Video</span>
+                </button>
+                <button class="quick-import" type="button" data-quick="audio">
+                  <svg><use href="#icon-audio"></use></svg>
+                  <span>Audio</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="transport">
+            <button id="transportPlay" class="round-control" type="button" title="Play" aria-label="Play">
+              <svg id="transportIcon"><use href="#icon-play"></use></svg>
+            </button>
+            <input id="timeScrubber" type="range" min="0" max="1000" value="0" aria-label="Timeline position">
+            <span id="timecode">00:00 / 00:00</span>
+          </div>
+        </section>
+
+        <section class="timeline-panel" aria-label="Timeline">
+          <div class="timeline-head">
+            <span>Smart timeline</span>
+            <div class="timeline-meta">
+              <span id="beatCount">0 beats</span>
+              <span id="clipCount">0 clips</span>
+            </div>
+          </div>
+          <canvas id="waveCanvas" class="wave-canvas" width="1200" height="96"></canvas>
+          <div id="timelineRail" class="timeline-rail"></div>
+        </section>
+      </main>
+
+      <aside class="inspector-panel" aria-label="Editor controls">
+        <section class="tool-block">
+          <div class="tool-title">
+            <svg><use href="#icon-magic"></use></svg>
+            <span>AI mix</span>
+          </div>
+          <label class="field-stack">
+            <span>Transition logic</span>
+            <select id="transitionMode">
+              <option value="auto">Beat energy</option>
+              <option value="fade">Cross dissolve</option>
+              <option value="slide">Slide shift</option>
+              <option value="wipe">Wipe reveal</option>
+              <option value="blur">Blur dissolve</option>
+              <option value="zoom">Zoom pulse</option>
+              <option value="whip">Whip pan</option>
+              <option value="glitch">Glitch hit</option>
+              <option value="match">Match cut</option>
+            </select>
+          </label>
+          <label class="range-field">
+            <span>Intensity</span>
+            <input id="transitionIntensity" type="range" min="0" max="100" value="55">
+            <output id="transitionIntensityOut">55</output>
+          </label>
+          <label class="field-stack">
+            <span>Visual pacing</span>
+            <select id="pacingMode">
+              <option value="balanced">Balanced</option>
+              <option value="rapid">Rapid cuts</option>
+              <option value="phrase">Phrase cuts</option>
+            </select>
+          </label>
+          <label class="field-stack">
+            <span>Image motion</span>
+            <select id="imageMotion">
+              <option value="kenburns">Slow zoom</option>
+              <option value="pan">Soft pan</option>
+              <option value="float">Float</option>
+              <option value="tilt">Tilt drift</option>
+              <option value="pop">Pop in</option>
+              <option value="none">None</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="tool-block">
+          <div class="tool-title">
+            <svg><use href="#icon-video"></use></svg>
+            <span>Timeline edit</span>
+          </div>
+          <div id="manualClipStatus" class="mini-status">Select a clip or add one.</div>
+          <label class="field-stack">
+            <span>Visual</span>
+            <select id="manualClipAsset"></select>
+          </label>
+          <div class="manual-time-grid">
+            <label class="field-stack">
+              <span>Start</span>
+              <input id="manualClipStart" type="number" min="0" step="0.1" value="0">
+            </label>
+            <label class="field-stack">
+              <span>Duration</span>
+              <input id="manualClipDuration" type="number" min="0.3" step="0.1" value="5">
+            </label>
+          </div>
+          <label class="field-stack">
+            <span>Transition</span>
+            <select id="manualClipTransition">
+              <option value="fade">Cross dissolve</option>
+              <option value="slide">Slide shift</option>
+              <option value="wipe">Wipe reveal</option>
+              <option value="blur">Blur dissolve</option>
+              <option value="zoom">Zoom pulse</option>
+              <option value="whip">Whip pan</option>
+              <option value="glitch">Glitch hit</option>
+              <option value="match">Match cut</option>
+            </select>
+          </label>
+          <div class="manual-button-grid">
+            <button id="addManualClipBtn" class="wide-button alt" type="button">
+              <svg><use href="#icon-check"></use></svg>
+              <span>Add clip</span>
+            </button>
+            <button id="updateManualClipBtn" class="wide-button" type="button">
+              <svg><use href="#icon-sync"></use></svg>
+              <span>Update</span>
+            </button>
+          </div>
+          <div class="manual-button-grid">
+            <button id="nudgeClipLeftBtn" class="wide-button alt" type="button">
+              <span>-0.5s</span>
+            </button>
+            <button id="nudgeClipRightBtn" class="wide-button alt" type="button">
+              <span>+0.5s</span>
+            </button>
+          </div>
+          <button id="deleteManualClipBtn" class="wide-button danger" type="button">
+            <svg><use href="#icon-trash"></use></svg>
+            <span>Delete selected</span>
+          </button>
+        </section>
+
+        <section class="tool-block">
+          <div class="tool-title">
+            <svg><use href="#icon-user"></use></svg>
+            <span>Characters</span>
+          </div>
+          <label class="field-stack">
+            <span>Name</span>
+            <input id="characterName" type="text" placeholder="Character or person name">
+          </label>
+          <label class="field-stack">
+            <span>About</span>
+            <textarea id="characterNotes" rows="2" placeholder="Role, title, or short note"></textarea>
+          </label>
+          <button id="characterImageBtn" class="wide-button alt" type="button">
+            <svg><use href="#icon-image"></use></svg>
+            <span>Character image</span>
+          </button>
+          <div id="characterImageName" class="mini-status">No character image selected</div>
+          <button id="addCharacterBtn" class="wide-button" type="button">
+            <svg><use href="#icon-check"></use></svg>
+            <span>Add character</span>
+          </button>
+          <div id="characterList" class="character-list" aria-live="polite"></div>
+          <label class="field-stack transcript-field">
+            <span>Timed transcript</span>
+            <textarea id="transcriptInput" rows="5" placeholder="[00:03] Maya enters the room&#10;00:08 - Arjun replies"></textarea>
+          </label>
+          <button id="scanCharactersBtn" class="wide-button alt" type="button">
+            <svg><use href="#icon-sync"></use></svg>
+            <span>Scan transcript</span>
+          </button>
+          <div class="cue-status">
+            <span id="characterCueCount">0 cues</span>
+          </div>
+        </section>
+
+        <section class="tool-block">
+          <div class="tool-title">
+            <svg><use href="#icon-crop"></use></svg>
+            <span>Crop</span>
+          </div>
+          <div class="crop-preset-grid" role="group" aria-label="Crop aspect ratio">
+            <button class="ratio-button is-active" type="button" data-ratio="16:9">16:9</button>
+            <button class="ratio-button" type="button" data-ratio="9:16">9:16</button>
+            <button class="ratio-button" type="button" data-ratio="1:1">1:1</button>
+            <button class="ratio-button" type="button" data-ratio="4:5">4:5</button>
+          </div>
+          <label class="field-stack">
+            <span>Blank fill</span>
+            <select id="blankFillMode">
+              <option value="blur">Blur fill</option>
+              <option value="mirror">Mirror fill</option>
+              <option value="gradient">Gradient fill</option>
+              <option value="solid">Soft solid</option>
+              <option value="dark">Dark frame</option>
+              <option value="crop">Crop to fill</option>
+            </select>
+          </label>
+          <label class="range-field">
+            <span>Zoom</span>
+            <input id="cropZoom" type="range" min="100" max="260" value="100">
+            <output id="cropZoomOut">100%</output>
+          </label>
+          <label class="range-field">
+            <span>Pan X</span>
+            <input id="cropPanX" type="range" min="-100" max="100" value="0">
+            <output id="cropPanXOut">0</output>
+          </label>
+          <label class="range-field">
+            <span>Pan Y</span>
+            <input id="cropPanY" type="range" min="-100" max="100" value="0">
+            <output id="cropPanYOut">0</output>
+          </label>
+          <button id="applyCropBtn" class="wide-button" type="button">
+            <svg><use href="#icon-check"></use></svg>
+            <span>Apply to all</span>
+          </button>
+        </section>
+
+        <section class="tool-block">
+          <div class="tool-title">
+            <svg><use href="#icon-sliders"></use></svg>
+            <span>Filters</span>
+          </div>
+          <label class="range-field">
+            <span>Brightness</span>
+            <input id="brightness" type="range" min="50" max="150" value="100">
+            <output id="brightnessOut">100</output>
+          </label>
+          <label class="range-field">
+            <span>Contrast</span>
+            <input id="contrast" type="range" min="50" max="170" value="108">
+            <output id="contrastOut">108</output>
+          </label>
+          <label class="range-field">
+            <span>Saturation</span>
+            <input id="saturation" type="range" min="0" max="190" value="112">
+            <output id="saturationOut">112</output>
+          </label>
+          <label class="range-field">
+            <span>Warmth</span>
+            <input id="warmth" type="range" min="-50" max="50" value="6">
+            <output id="warmthOut">6</output>
+          </label>
+        </section>
+
+        <section class="tool-block">
+          <div class="tool-title">
+            <svg><use href="#icon-magic"></use></svg>
+            <span>Effects</span>
+          </div>
+          <div class="effect-grid" role="group" aria-label="Video effects">
+            <button class="effect-button" type="button" data-effect="grain">Grain</button>
+            <button class="effect-button" type="button" data-effect="lightLeak">Light leak</button>
+            <button class="effect-button" type="button" data-effect="scanlines">Scanlines</button>
+            <button class="effect-button" type="button" data-effect="beatFlash">Beat flash</button>
+            <button class="effect-button" type="button" data-effect="spotlight">Spotlight</button>
+            <button class="effect-button" type="button" data-effect="prism">Prism split</button>
+          </div>
+          <label class="range-field">
+            <span>Strength</span>
+            <input id="effectStrength" type="range" min="0" max="100" value="55">
+            <output id="effectStrengthOut">55</output>
+          </label>
+          <button id="clearEffectsBtn" class="wide-button alt" type="button">
+            <svg><use href="#icon-trash"></use></svg>
+            <span>Clear effects</span>
+          </button>
+        </section>
+
+        <section class="tool-block">
+          <div class="tool-title">
+            <svg><use href="#icon-download"></use></svg>
+            <span>Export</span>
+          </div>
+          <label class="field-stack">
+            <span>Platform</span>
+            <select id="platformPreset">
+              <option value="youtube4k">YouTube 4K</option>
+              <option value="shorts4k">Shorts 4K</option>
+              <option value="tiktok">TikTok</option>
+              <option value="reels">Instagram Reels</option>
+              <option value="feed45">Instagram 4:5</option>
+              <option value="square">Square social</option>
+            </select>
+          </label>
+          <label class="field-stack">
+            <span>Resolution</span>
+            <select id="resolutionPreset">
+              <option value="3840x2160">4K UHD - 3840 x 2160</option>
+              <option value="2560x1440">1440p QHD - 2560 x 1440</option>
+              <option value="1920x1080">1080p Full HD - 1920 x 1080</option>
+              <option value="1280x720">720p HD - 1280 x 720</option>
+              <option value="2160x3840">4K Vertical - 2160 x 3840</option>
+              <option value="1440x2560">1440p Vertical - 1440 x 2560</option>
+              <option value="1080x1920">1080p Vertical - 1080 x 1920</option>
+              <option value="720x1280">720p Vertical - 720 x 1280</option>
+              <option value="1080x1350">Social 4:5 - 1080 x 1350</option>
+              <option value="1080x1080">Square - 1080 x 1080</option>
+            </select>
+          </label>
+          <label class="range-field">
+            <span>Bitrate</span>
+            <input id="bitrate" type="range" min="8" max="60" value="35">
+            <output id="bitrateOut">35</output>
+          </label>
+          <pre id="exportSummary" class="export-summary"></pre>
+        </section>
+      </aside>
+    </div>
+
+    <audio id="audioPlayer" preload="auto"></audio>
+    <script src="app.js"></script>
+  </body>
+</html>
